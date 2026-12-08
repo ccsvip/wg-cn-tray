@@ -1,0 +1,30 @@
+[project]
+name = "wg-cn-tray"
+version = "0.1.0"
+description = "Windows 托盘工具：用官方 WireGuard 做国内直连分流"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pystray>=0.19.5",
+    "Pillow>=10.4.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+wg-cn-tray = "wgcn.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+wgcn = ["resources/*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
